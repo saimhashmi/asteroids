@@ -1,10 +1,14 @@
-import pygame
 import sys
-from constants import *
-from logger import log_state, log_event
-from player import Player
+
+import pygame
+
 from asteroid import Asteroid
 from asteroidfield import AsteroidField
+from constants import *
+from logger import log_event, log_state
+from player import Player
+from shot import Shot
+
 
 def main():
     print(f"Starting Asteroids with pygame version: {pygame.version.ver}")
@@ -13,19 +17,26 @@ def main():
     # Initialize pygame
     pygame.init()
     screen = pygame.display.set_mode([SCREEN_WIDTH, SCREEN_HEIGHT])
+
     # To calculate delta time
     clock = pygame.time.Clock()
     dt = 0.0
+
     # Creating empty groups to contain method calls of different objects
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    shots = pygame.sprite.Group()
+
     # Passing the groups to containers in CircleShape class through its construstor in Player class
     Player.containers = (updatable, drawable)
-    player_object = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     Asteroid.containers = (asteroids, updatable, drawable)
-    AsteroidField.containers = (updatable)
-    adteroidfiled_object = AsteroidField()
+    AsteroidField.containers = updatable
+    Shot.containers = (shots, drawable, updatable)
+
+    # Class instances
+    player_object = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    asteroidfield_object = AsteroidField()
 
     # Create Game Loop
     while True:
@@ -51,6 +62,7 @@ def main():
                 print("Game over!")
                 sys.exit()
         # print(dt)
+
 
 if __name__ == "__main__":
     main()
