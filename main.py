@@ -1,3 +1,4 @@
+import random
 import sys
 
 import pygame
@@ -56,12 +57,21 @@ def main():
         dt = clock.tick(60) / 1000
         # player_object.update(dt)
         updatable.update(dt)
+
+        # check collision of player with asteroids
         for sprite in asteroids:
             if player_object.collides_with(sprite):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
-        # print(dt)
+
+        # check collision of shot with asteroids
+        for asteroid in asteroids:
+            for shot in shots:
+                if shot.collides_with(asteroid):
+                    log_event("asteroid_shot")
+                    shot.kill()
+                    asteroid.split()
 
 
 if __name__ == "__main__":
